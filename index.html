@@ -3,13 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini Banque - Console</title>
+  <title>Mini Banque V2</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Mini Banque</h1>
-  <p>Ouvrez la console du navigateur (F12) pour tester les fonctions.</p>
-  <p>Consultez le fichier README.md pour voir les commandes disponibles.</p>
+  <h1>Mini Banque V2</h1>
 
-  <script type="module" src="./js/main.js"></script>
+  <section>
+    <h2>Liste de tous les clients</h2>
+    <div id="clients-list"></div>
+  </section>
+
+  <section>
+    <h2>Liste de tous les comptes bancaires</h2>
+    <div id="accounts-list"></div>
+  </section>
+
+  <section>
+    <h2>Créer un nouveau client</h2>
+    <form id="create-client-form">
+      <input type="text" id="client-firstname" placeholder="Prénom" required>
+      <input type="text" id="client-lastname" placeholder="Nom" required>
+      <button type="submit">Créer le client</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Créer un nouveau compte bancaire</h2>
+    <form id="create-account-form">
+      <select id="account-client-id" required>
+        <option value="">Sélectionner un client</option>
+      </select>
+      <input type="text" id="account-name" placeholder="Nom du compte" value="Compte courant">
+      <button type="submit">Créer le compte</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Supprimer un compte bancaire</h2>
+    <form id="delete-account-form">
+      <select id="delete-account-id" required>
+        <option value="">Sélectionner un compte</option>
+      </select>
+      <button type="submit">Supprimer le compte</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Déposer de l'argent</h2>
+    <form id="deposit-form">
+      <select id="deposit-account-id" required>
+        <option value="">Sélectionner un compte</option>
+      </select>
+      <input type="number" id="deposit-amount" placeholder="Montant" min="0.01" step="0.01" required>
+      <button type="submit">Déposer</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Retirer de l'argent</h2>
+    <form id="withdraw-form">
+      <select id="withdraw-account-id" required>
+        <option value="">Sélectionner un compte</option>
+      </select>
+      <input type="number" id="withdraw-amount" placeholder="Montant" min="0.01" step="0.01" required>
+      <button type="submit">Retirer</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Transférer de l'argent entre deux comptes</h2>
+    <form id="transfer-form">
+      <select id="transfer-from-account" required>
+        <option value="">Compte source</option>
+      </select>
+      <select id="transfer-to-account" required>
+        <option value="">Compte destination</option>
+      </select>
+      <input type="number" id="transfer-amount" placeholder="Montant" min="0.01" step="0.01" required>
+      <button type="submit">Transférer</button>
+    </form>
+  </section>
+
+  <script type="module" src="./js/ui.js"></script>
 </body>
 </html>
